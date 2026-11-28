@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cecilia Wijaya - Web Developer Intern</title>
+<meta name="description" content="Portofolio Cecilia Wijaya, mahasiswa Informatika UMN yang mencari magang web developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f4fb;--ink:#1d1b3a;--mute:#5b5977;--line:#d9d6ec;--blue:#4339d6;--hl:#ffe27a;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 Figtree,system-ui,sans-serif}
+html[lang=id] [lang=en],html[lang=en] [lang=id]{display:none}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px}
+nav a{margin-right:20px;color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+.lang{font:600 14px Figtree,sans-serif;background:var(--white);border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;line-height:1.1;margin:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 160px;align-items:center;gap:32px;padding:64px 0 72px}
+.hero-copy{grid-column:1;grid-row:1}
+.hero-photo{grid-column:2;grid-row:1;display:block;width:160px;aspect-ratio:2/3;object-fit:cover;border:5px solid var(--white);border-radius:20px;box-shadow:0 18px 40px rgba(29,27,58,.16)}
+.hero h1{font-size:clamp(44px,9vw,88px);font-weight:700;letter-spacing:-.02em}
+.hero h1 mark{background:linear-gradient(transparent 62%,var(--hl) 62%);color:inherit}
+.role{font-size:22px;font-weight:600;margin:18px 0 12px}
+.hero p{color:var(--mute);max-width:56ch;margin:0 0 28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;margin:0 10px 10px 0}
+.btn.main{background:var(--ink);color:var(--white)}
+.btn.alt{border:1.5px solid var(--ink);color:var(--ink)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:34px;font-weight:700;margin-bottom:28px}
+.proj{display:grid;grid-template-columns:5fr 6fr;gap:32px;padding:32px 0;border-bottom:1px solid var(--line);align-items:center}
+.proj:first-of-type{padding-top:0}
+.proj:last-of-type{border-bottom:0}
+.proj:nth-of-type(even) .shot{order:2}
+.shot{aspect-ratio:16/10;background:var(--white);border:1.5px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:15px;text-align:center;padding:12px;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover}
+.gallery-proj{grid-template-columns:1fr}
+.project-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.project-photo{position:relative;margin:0;overflow:hidden;border:1px solid rgba(29,27,58,.12);border-radius:14px;background:#282d36;box-shadow:0 10px 24px rgba(29,27,58,.12);transition:transform .2s ease,box-shadow .2s ease}
+.project-photo:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(29,27,58,.2)}
+.project-photo a{display:block;position:relative;color:var(--white);text-decoration:none}
+.project-photo img{display:block;width:100%;aspect-ratio:1.95;object-fit:contain}
+.project-photo figcaption{position:absolute;inset:auto 0 0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(20,22,29,.86));font-size:14px;font-weight:600}
+.photo-dialog{position:relative;width:min(94vw,1100px);max-width:none;max-height:90vh;padding:54px 18px 16px;border:0;border-radius:16px;background:#20232b;color:var(--white);box-shadow:0 24px 80px rgba(0,0,0,.45)}
+.photo-dialog::backdrop{background:rgba(13,15,24,.82);backdrop-filter:blur(4px)}
+.photo-dialog img{display:block;max-width:100%;max-height:calc(90vh - 100px);margin:0 auto;border-radius:8px;object-fit:contain}
+.photo-dialog video{display:block;width:100%;max-height:calc(90vh - 100px);margin:0 auto;border-radius:8px;background:#000}
+.photo-dialog p{margin:12px 0 0;text-align:center;font-weight:600}
+.photo-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:var(--white);color:var(--ink);font:700 24px/1 Figtree,sans-serif;cursor:pointer}
+h3{font-size:26px;margin-bottom:6px}
+.stack{color:var(--blue);font-weight:600;font-size:15px;margin:0 0 12px}
+.proj ul{margin:0 0 16px;padding-left:20px}
+.proj li{margin-bottom:4px}
+.links a{margin-right:18px;font-weight:600}
+.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skill-card{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--white)}
+.skill-card--web{grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:20px;background:linear-gradient(120deg,#fff,#eeedff)}
+.skill-card h3{font-size:20px;margin:0}
+.skill-eyebrow{margin:0 0 8px;color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.skill-card--web .skill-tags{margin-top:0}
+.skill-tags li{margin:0;padding:7px 12px;border-radius:99px;background:#eeedfb;color:var(--ink);font-size:14px;font-weight:600}
+.skill-card--web .skill-tags li{background:var(--white);border:1px solid var(--line)}
+footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.contact a{font-weight:600;font-size:20px;display:block;margin-bottom:6px}
+@media(max-width:720px){.proj{grid-template-columns:1fr}.proj:nth-of-type(even) .shot{order:0}.project-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.project-photo:last-child{grid-column:1/-1;width:calc((100% - 14px)/2);justify-self:center}nav{display:none}.hero{grid-template-columns:minmax(0,1fr) 120px;gap:20px;padding:40px 0 48px}.hero-photo{width:120px}.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.project-gallery{grid-template-columns:1fr}.project-photo:last-child{grid-column:auto;width:100%}.hero{grid-template-columns:1fr;gap:20px}.hero-copy{grid-column:1;grid-row:2}.hero-photo{grid-column:1;grid-row:1;width:100px}.skill-grid{grid-template-columns:1fr}.skill-card--web{grid-template-columns:1fr;gap:8px}.skill-card--web .skill-tags{margin-top:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<nav aria-label="Navigasi">
+<a href="#projects"><span lang="id">Proyek</span><span lang="en">Projects</span></a>
+<a href="#skills"><span lang="id">Kemampuan</span><span lang="en">Skills</span></a>
+<a href="#contact"><span lang="id">Kontak</span><span lang="en">Contact</span></a>
+</nav>
+<button class="lang" id="lang" type="button" aria-label="Ganti bahasa / Switch language">ID / EN</button>
+</header>
+
+<main>
+<div class="hero">
+<div class="hero-copy">
+<h1>Cecilia <mark>Wijaya</mark></h1>
+<div class="role">
+<span lang="id">Calon magang web developer</span><span lang="en">Aspiring web developer intern</span>
+</div>
+<p>
+<span lang="id">Mahasiswa Informatika Universitas Multimedia Nusantara. Saya membuat aplikasi web dan Android, dan sedang mencari kesempatan magang untuk belajar langsung dari tim pengembang.</span>
+<span lang="en">Informatics student at Universitas Multimedia Nusantara. I build web and Android apps, and I'm looking for an internship to learn directly from a development team.</span>
+</p>
+<a class="btn main" href="#projects"><span lang="id">Lihat proyek</span><span lang="en">See projects</span></a>
+<a class="btn alt" href="https://github.com/Cecilia-Wijaya">GitHub</a>
+</div>
+<img class="hero-photo" src="WhatsApp%20Image%202026-11-28%20at%2007.00.25.jpeg" alt="Foto profil Cecilia Wijaya">
+</div>
+
+<section id="projects">
+<h2><span lang="id">Proyek</span><span lang="en">Projects</span></h2>
+
+<article class="proj gallery-proj">
+<div class="project-gallery" aria-label="Screenshot Ucup Menjelajah Nusantara">
+<figure class="project-photo"><a href="ucup1.png" aria-label="Buka screenshot halaman awal Ucup"><img src="ucup1.png" alt="Halaman awal game Ucup Menjelajah Nusantara" loading="lazy"><figcaption><span lang="id">Pilih karakter</span><span lang="en">Choose your character</span></figcaption></a></figure>
+<figure class="project-photo"><a href="ucup2.png" aria-label="Buka screenshot gameplay Ucup"><img src="ucup2.png" alt="Gameplay Ucup di lokasi Temple" loading="lazy"><figcaption><span lang="id">Jelajahi lokasi</span><span lang="en">Explore locations</span></figcaption></a></figure>
+<figure class="project-photo"><a href="ucup3.png" aria-label="Buka screenshot event Ucup"><img src="ucup3.png" alt="Event interaktif dalam game Ucup" loading="lazy"><figcaption><span lang="id">Event interaktif</span><span lang="en">Interactive events</span></figcaption></a></figure>
+</div>
+<div>
+<h3>Ucup Menjelajah Nusantara</h3>
+<p class="stack">React, Vite, JavaScript</p>
+<ul lang="id"><li>Game web interaktif buatan tim 3 orang: status bar, aktivitas, event acak, dan perpindahan lokasi.</li><li>Antarmuka disusun dari komponen React yang dipakai ulang.</li></ul>
+<ul lang="en"><li>Interactive web game built by a team of 3: status bars, activities, random events, and location travel.</li><li>UI built from reusable React components.</li></ul>
+<div class="links"><a class="project-video-link" href="ucup-demo.mp4"><span lang="id">Lihat demo video</span><span lang="en">Watch demo video</span></a><a href="https://github.com/Cecilia-Wijaya/Ucup_Menjelajah_Nusantara.git"><span lang="id">Lihat kode</span><span lang="en">View code</span></a></div>
+</div>
+</article>
+
+<article class="proj gallery-proj">
+<div class="project-gallery" aria-label="Screenshot Bloomii">
+<figure class="project-photo"><a href="bloomii1.png" aria-label="Buka screenshot halaman awal Bloomii"><img src="bloomii1.png" alt="Halaman sambutan Bloomii" loading="lazy"><figcaption><span lang="id">Halaman awal</span><span lang="en">Welcome page</span></figcaption></a></figure>
+<figure class="project-photo"><a href="bloomii2.png" aria-label="Buka screenshot dashboard Bloomii"><img src="bloomii2.png" alt="Dashboard Bloomii dengan BMI tracker, mood calendar, dan body shape quiz" loading="lazy"><figcaption><span lang="id">Dashboard kesehatan</span><span lang="en">Wellbeing dashboard</span></figcaption></a></figure>
+<figure class="project-photo"><a href="bloomii3.png" aria-label="Buka screenshot BMI tracker Bloomii"><img src="bloomii3.png" alt="Hasil BMI tracker dan riwayat kesehatan Bloomii" loading="lazy"><figcaption><span lang="id">BMI tracker</span><span lang="en">BMI tracker</span></figcaption></a></figure>
+</div>
+<div>
+<h3>Bloomii</h3>
+<p class="stack">HTML, CSS, JavaScript, Node.js</p>
+<ul lang="id"><li>Aplikasi web kesehatan: BMI tracker, jurnal mood, kuis bentuk tubuh, dan artikel.</li><li>Server Node.js dengan password terenkripsi (bcrypt) dan riwayat data tiap pengguna.</li></ul>
+<ul lang="en"><li>Wellbeing web app: BMI tracker, mood journal, body shape quiz, and articles.</li><li>Node.js server with hashed passwords (bcrypt) and per-user history.</li></ul>
+<div class="links"><a class="project-video-link" href="Rekaman%202026-11-28%20101851.mp4"><span lang="id">Lihat demo video</span><span lang="en">Watch demo video</span></a><a href="https://github.com/Cecilia-Wijaya/BLOOMII.git"><span lang="id">Lihat kode</span><span lang="en">View code</span></a></div>
+</div>
+</article>
+
+<article class="proj gallery-proj">
+<div class="project-gallery" aria-label="Screenshot PawCare">
+<figure class="project-photo"><a href="pawcare1.jpg" aria-label="Buka screenshot halaman adopsi PawCare"><img src="pawcare1.jpg" alt="Halaman PawCare untuk mencari hewan peliharaan yang siap diadopsi" loading="lazy"><figcaption><span lang="id">Adopsi hewan</span><span lang="en">Pet adoption</span></figcaption></a></figure>
+<figure class="project-photo"><a href="pawcare2.jpg" aria-label="Buka screenshot laporan darurat PawCare"><img src="pawcare2.jpg" alt="Formulir PawCare untuk meninjau laporan hewan darurat" loading="lazy"><figcaption><span lang="id">Tinjau laporan</span><span lang="en">Review a report</span></figcaption></a></figure>
+<figure class="project-photo"><a href="pawcare3.jpg" aria-label="Buka screenshot beranda PawCare"><img src="pawcare3.jpg" alt="Beranda PawCare dengan aksi pelaporan dan hewan sekitar" loading="lazy"><figcaption><span lang="id">Beranda PawCare</span><span lang="en">PawCare home</span></figcaption></a></figure>
+</div>
+<div>
+<h3>PawCare</h3>
+<p class="stack">Kotlin, Jetpack Compose, Supabase</p>
+<ul lang="id"><li>Aplikasi Android untuk melaporkan hewan terlantar dan mengadopsi hewan.</li><li>Fitur kamera dan peta lokasi, dengan Supabase untuk login, database, dan gambar.</li></ul>
+<ul lang="en"><li>Android app for reporting stray animals and adopting pets.</li><li>Camera and map location features, with Supabase for auth, database, and images.</li></ul>
+<div class="links"><a class="project-video-link" href="pawcare-demo.mp4"><span lang="id">Lihat demo video</span><span lang="en">Watch demo video</span></a><a href="https://github.com/Cecilia-Wijaya/Pawcare.git"><span lang="id">Lihat kode</span><span lang="en">View code</span></a></div>
+</div>
+</article>
+</section>
+
+<section id="skills">
+<h2><span lang="id">Kemampuan</span><span lang="en">Skills</span></h2>
+<div class="skill-grid">
+<article class="skill-card skill-card--web">
+<div><p class="skill-eyebrow"><span lang="id">Fokus utama</span><span lang="en">Primary focus</span></p><h3>Web development</h3></div>
+<ul class="skill-tags" aria-label="Web skills"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Node.js</li></ul>
+</article>
+<article class="skill-card"><h3>Mobile</h3><ul class="skill-tags" aria-label="Mobile skills"><li>Kotlin</li><li>Jetpack Compose</li></ul></article>
+<article class="skill-card"><h3>Backend &amp; Data</h3><ul class="skill-tags" aria-label="Backend and data skills"><li>MySQL</li><li>Supabase</li></ul></article>
+<article class="skill-card"><h3>Tools</h3><ul class="skill-tags" aria-label="Development tools"><li>Git</li><li>GitHub</li><li>Vite</li><li>Android Studio</li></ul></article>
+</div>
+</section>
+
+</main>
+
+<footer id="contact">
+<h2><span lang="id">Kontak</span><span lang="en">Contact</span></h2>
+<div class="contact">
+<a href="mailto:ceciliawijaya06@gmail.com">ceciliawijaya06@gmail.com</a>
+<a href="https://wa.me/6285157720957">+62 851-5772-0957</a>
+<a href="https://github.com/Cecilia-Wijaya">github.com/Cecilia-Wijaya</a>
+</div>
+<p>Tangerang Selatan, Banten, Indonesia</p>
+</footer>
+</div>
+
+<dialog class="photo-dialog" id="photo-dialog" aria-label="Tampilan screenshot proyek">
+<button class="photo-close" id="photo-close" type="button" aria-label="Tutup foto">×</button>
+<img id="photo-dialog-image" alt="">
+<p id="photo-dialog-caption"></p>
+</dialog>
+<dialog class="photo-dialog" id="video-dialog" aria-label="Video demo proyek">
+<button class="photo-close" id="video-close" type="button" aria-label="Tutup video">×</button>
+<video id="demo-video" controls preload="none">
+Browser tidak mendukung pemutaran video.
+</video>
+<p><span lang="id">Video demo proyek</span><span lang="en">Project demo video</span></p>
+</dialog>
+
+<script>
+(function(){
+var root=document.documentElement,btn=document.getElementById('lang'),l='id';
+try{var s=localStorage.getItem('lang');if(s==='en'||s==='id')l=s}catch(e){}
+function set(v){l=v;root.lang=v;try{localStorage.setItem('lang',v)}catch(e){}}
+set(l);
+btn.addEventListener('click',function(){set(l==='id'?'en':'id')});
+
+var galleries=document.querySelectorAll('.project-gallery'),dialog=document.getElementById('photo-dialog');
+var dialogImage=document.getElementById('photo-dialog-image'),dialogCaption=document.getElementById('photo-dialog-caption');
+var videoDialog=document.getElementById('video-dialog'),demoVideo=document.getElementById('demo-video');
+galleries.forEach(function(gallery){gallery.addEventListener('click',function(event){
+var link=event.target.closest('a');
+if(!link||!gallery.contains(link))return;
+event.preventDefault();
+var image=link.querySelector('img');
+dialogImage.src=image.src;
+dialogImage.alt=image.alt;
+dialogCaption.textContent=link.querySelector('figcaption [lang="'+root.lang+'"]').textContent;
+dialog.showModal();
+})});
+document.querySelectorAll('.project-video-link').forEach(function(link){link.addEventListener('click',function(event){
+event.preventDefault();
+demoVideo.src=link.href;
+videoDialog.showModal();
+demoVideo.load();
+})});
+document.getElementById('photo-close').addEventListener('click',function(){dialog.close()});
+dialog.addEventListener('click',function(event){if(event.target===dialog)dialog.close()});
+document.getElementById('video-close').addEventListener('click',function(){videoDialog.close()});
+videoDialog.addEventListener('close',function(){demoVideo.pause()});
+videoDialog.addEventListener('click',function(event){if(event.target===videoDialog)videoDialog.close()});
+document.addEventListener('keydown',function(event){
+if(event.key!=='Escape')return;
+if(dialog.open)dialog.close();
+if(videoDialog.open)videoDialog.close();
+});
+})();
+</script>
+</body>
+</html>
